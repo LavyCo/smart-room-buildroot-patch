@@ -1,4 +1,4 @@
-# Smart Room – Buildroot Integration
+# Smart Room – Buildroot Integration v1.0.0
 
 ## Overview
 
@@ -122,12 +122,21 @@ git clone https://github.com/LavyCo/smart-room.git
 git clone https://github.com/LavyCo/smart-room-buildroot-patch.git
 ```
 
-To use the application revision matching the validated
-source files:
+Select the [v1.0.0 application release](https://github.com/LavyCo/smart-room/tree/v1.0.0) and the [matching integration patch](https://github.com/LavyCo/smart-room-buildroot-patch/tree/v1.0.0):
 
 ```bash
-git -C smart-room checkout --detach b8909d9
+git -C smart-room checkout --detach v1.0.0
+git -C smart-room-buildroot-patch checkout --detach v1.0.0
 ```
+
+### Why the package version is 0.8.0
+
+The validated patch retains `SMART_ROOM_VERSION = 0.8.0` in
+`smart-room.mk`. This is the Buildroot package version.
+With `SMART_ROOM_SITE_METHOD = local`, Buildroot reads the
+application from the sibling `smart-room/` directory. The Git
+checkout above selects the source code for the build.
+Leave the patch unchanged to preserve its published SHA-256.
 
 ### 3. Extract the Original Course Archive
 
@@ -398,12 +407,10 @@ to a microSD card and tested on a Raspberry Pi 5.
 - Build duration: Approximately 2 hours and 49 minutes
 - Generated image size: 159384064 bytes
 
-The validated build used application sources from
-commit 63f8c48.
-
-A subsequent Git comparison confirmed that the
-application code, configuration, Makefile and tests
-in commit b8909d9 remained unchanged.
+The clean build used an application-only export of commit
+`63f8c48`. The application code, configuration, Makefile and
+tests remained unchanged through the repository split
+(`b8909d9`) and the final application tag `v1.0.0` (`76b5466`).
 
 ## Submission Scope
 
